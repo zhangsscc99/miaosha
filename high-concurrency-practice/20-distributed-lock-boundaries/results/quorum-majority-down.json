@@ -1,0 +1,1 @@
+{"exp":"quorum","hosts":"6381,6382,6383","majorityDown":true,"rounds":[{"mode":"majority-down","failOf5":5,"totalMs":2059}]}
