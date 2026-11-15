@@ -1,0 +1,9 @@
+{"lab":"race","mode":"unconditional","trials":1000,"loader_delay_ms":1,"stale_left":981,"empty_left":18,"fresh_left":1,"stale_pct":98.1,"stale_avg_ms":3}
+{"lab":"race","mode":"put-if-newer","trials":1000,"loader_delay_ms":1,"stale_left":969,"empty_left":30,"fresh_left":1,"stale_pct":96.9,"stale_avg_ms":3}
+{"lab":"race","mode":"tombstone","trials":1000,"loader_delay_ms":1,"stale_left":0,"empty_left":1000,"fresh_left":0,"stale_pct":0.0,"stale_avg_ms":0}
+{"lab":"race","mode":"unconditional","trials":1000,"loader_delay_ms":1,"stale_left":981,"empty_left":18,"fresh_left":1,"stale_pct":98.1,"stale_avg_ms":3}
+{"lab":"race","mode":"put-if-newer","trials":1000,"loader_delay_ms":1,"stale_left":983,"empty_left":16,"fresh_left":1,"stale_pct":98.3,"stale_avg_ms":3}
+{"lab":"race","mode":"tombstone","trials":1000,"loader_delay_ms":1,"stale_left":0,"empty_left":1000,"fresh_left":0,"stale_pct":0.0,"stale_avg_ms":0}
+{"lab":"race","mode":"unconditional","trials":1000,"loader_delay_ms":1,"stale_left":972,"empty_left":27,"fresh_left":1,"stale_pct":97.2,"stale_avg_ms":3}
+{"lab":"race","mode":"put-if-newer","trials":1000,"loader_delay_ms":1,"stale_left":964,"empty_left":36,"fresh_left":0,"stale_pct":96.4,"stale_avg_ms":3}
+{"lab":"race","mode":"tombstone","trials":1000,"loader_delay_ms":1,"stale_left":0,"empty_left":1000,"fresh_left":0,"stale_pct":0.0,"stale_avg_ms":0}

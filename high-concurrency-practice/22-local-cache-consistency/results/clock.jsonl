@@ -1,0 +1,12 @@
+{"lab":"clock","threads":1,"ops":132505088,"ns_per_call":15.09,"sink":-8821371433522294984}
+{"lab":"clock","threads":2,"ops":56798464,"ns_per_call":70.42,"sink":-410705763918865365}
+{"lab":"clock","threads":4,"ops":50318336,"ns_per_call":158.99,"sink":1723517729853501995}
+{"lab":"clock","threads":8,"ops":35325184,"ns_per_call":452.93,"sink":-2522874456831463518}
+{"lab":"clock","threads":1,"ops":114731520,"ns_per_call":17.43,"sink":-4692712929422360440}
+{"lab":"clock","threads":2,"ops":55537664,"ns_per_call":72.02,"sink":2011671119045384542}
+{"lab":"clock","threads":4,"ops":52546560,"ns_per_call":152.25,"sink":-5856358251096348496}
+{"lab":"clock","threads":8,"ops":34447872,"ns_per_call":464.47,"sink":9113734243780428412}
+{"lab":"clock","threads":1,"ops":123418624,"ns_per_call":16.21,"sink":-1301539461525650091}
+{"lab":"clock","threads":2,"ops":55815424,"ns_per_call":71.66,"sink":-4586336579561505303}
+{"lab":"clock","threads":4,"ops":50120960,"ns_per_call":159.61,"sink":-7986112111186616475}
+{"lab":"clock","threads":8,"ops":34374144,"ns_per_call":465.47,"sink":7667007019390221643}

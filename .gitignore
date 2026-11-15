@@ -63,6 +63,7 @@ buildNumber.properties
 high-concurrency-practice/19-nginx-edge-static/runtime/
 high-concurrency-practice/19-nginx-edge-static/results/runs/
 high-concurrency-practice/20-distributed-lock-boundaries/runtime/
+high-concurrency-practice/22-local-cache-consistency/runtime/
 high-concurrency-practice/21-jvm-gc-tail-latency/results/gc-*.log
 high-concurrency-practice/21-jvm-gc-tail-latency/results/*.jsonl
 high-concurrency-practice/21-jvm-gc-tail-latency/results/run.log

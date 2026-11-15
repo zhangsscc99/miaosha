@@ -1,0 +1,9 @@
+{"lab":"lostmsg","mode":"pubsub","ttl_ms":0,"poll_ms":0,"version_before_break":4,"version_after_updates":7,"recovered":0,"recovery_ms":-1,"waited_ms":4000,"polls":0}
+{"lab":"lostmsg","mode":"pubsub+ttl","ttl_ms":2000,"poll_ms":0,"version_before_break":4,"version_after_updates":7,"recovered":1,"recovery_ms":1607,"waited_ms":4000,"polls":0}
+{"lab":"lostmsg","mode":"pubsub+poll","ttl_ms":0,"poll_ms":200,"version_before_break":4,"version_after_updates":7,"recovered":1,"recovery_ms":14,"waited_ms":4000,"polls":1}
+{"lab":"lostmsg","mode":"pubsub","ttl_ms":0,"poll_ms":0,"version_before_break":4,"version_after_updates":7,"recovered":0,"recovery_ms":-1,"waited_ms":4000,"polls":0}
+{"lab":"lostmsg","mode":"pubsub+ttl","ttl_ms":2000,"poll_ms":0,"version_before_break":4,"version_after_updates":7,"recovered":1,"recovery_ms":1645,"waited_ms":4000,"polls":0}
+{"lab":"lostmsg","mode":"pubsub+poll","ttl_ms":0,"poll_ms":200,"version_before_break":4,"version_after_updates":7,"recovered":1,"recovery_ms":12,"waited_ms":4000,"polls":1}
+{"lab":"lostmsg","mode":"pubsub","ttl_ms":0,"poll_ms":0,"version_before_break":4,"version_after_updates":7,"recovered":0,"recovery_ms":-1,"waited_ms":4000,"polls":0}
+{"lab":"lostmsg","mode":"pubsub+ttl","ttl_ms":2000,"poll_ms":0,"version_before_break":4,"version_after_updates":7,"recovered":1,"recovery_ms":1630,"waited_ms":4000,"polls":0}
+{"lab":"lostmsg","mode":"pubsub+poll","ttl_ms":0,"poll_ms":200,"version_before_break":4,"version_after_updates":7,"recovered":1,"recovery_ms":27,"waited_ms":4000,"polls":1}

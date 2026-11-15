@@ -1,0 +1,128 @@
+{
+  "inputs": {
+    "redis_get_qps": 71040,
+    "redis_get_ns": 109173,
+    "local_hit_qps": 445292928,
+    "local_hit_ns": 17,
+    "local_hit_ttl_ns": 507,
+    "clock_ns_1": 16.21,
+    "clock_ns_8": 464.47,
+    "stale_pubsub": 1.5508,
+    "stale_ttl": 91.6532,
+    "stale_poll": 67.8328,
+    "obs_pubsub_p50": 1,
+    "obs_pubsub_p99": 8,
+    "obs_ttl_p50": 69,
+    "obs_poll_p50": 81,
+    "race_unconditional": 981,
+    "race_put_if_newer": 969,
+    "race_tombstone": 0,
+    "race_trials": 1000,
+    "lost_pubsub_recovered": 0,
+    "lost_ttl_recovery_ms": 1630,
+    "lost_poll_recovery_ms": 14,
+    "storm_raw_loads": 39.65,
+    "storm_sf_loads": 8.48,
+    "storm_swr_loads": 8.0,
+    "storm_raw_miss_p50": 445,
+    "storm_raw_miss_p99": 3677,
+    "storm_sf_miss_p99": 1942,
+    "oversell_sold": 400,
+    "oversell_oversold": 300,
+    "mem_local_bpe": 2239,
+    "mem_redis_bpe": 1305,
+    "fanout_delivered_per_s": 101368.0,
+    "fanout_publish_per_s": 12671.0
+  },
+  "assumptions": {
+    "app_cny_per_4c8g": 940.0,
+    "redis_cny_per_1gb": 151.2,
+    "pod_qps": 5000,
+    "items_per_pod": 50000,
+    "updates_per_sec": 1000,
+    "hit_ratios": [
+      0.99,
+      1.0
+    ]
+  },
+  "scale": [
+    {
+      "qps": 100000,
+      "pods": 20,
+      "redis_shards_if_every_request": 2,
+      "redis_cny_if_every_request": 302.4,
+      "fanout_msgs_per_s": 20000,
+      "local_heap_mb_per_pod": 112.0,
+      "variants": [
+        {
+          "hit_ratio": 0.99,
+          "redis_shards": 1,
+          "redis_cny": 151.2,
+          "saved_cny": 151.2,
+          "saved_pct": 50.0
+        },
+        {
+          "hit_ratio": 1.0,
+          "redis_shards": 1,
+          "redis_cny": 151.2,
+          "saved_cny": 151.2,
+          "saved_pct": 50.0
+        }
+      ],
+      "fanout_shards_needed": 1,
+      "fanout_cny": 151.2
+    },
+    {
+      "qps": 1000000,
+      "pods": 200,
+      "redis_shards_if_every_request": 15,
+      "redis_cny_if_every_request": 2268.0,
+      "fanout_msgs_per_s": 200000,
+      "local_heap_mb_per_pod": 112.0,
+      "variants": [
+        {
+          "hit_ratio": 0.99,
+          "redis_shards": 1,
+          "redis_cny": 151.2,
+          "saved_cny": 2116.8,
+          "saved_pct": 93.3
+        },
+        {
+          "hit_ratio": 1.0,
+          "redis_shards": 1,
+          "redis_cny": 151.2,
+          "saved_cny": 2116.8,
+          "saved_pct": 93.3
+        }
+      ],
+      "fanout_shards_needed": 2,
+      "fanout_cny": 302.4
+    },
+    {
+      "qps": 10000000,
+      "pods": 2000,
+      "redis_shards_if_every_request": 141,
+      "redis_cny_if_every_request": 21319.2,
+      "fanout_msgs_per_s": 2000000,
+      "local_heap_mb_per_pod": 112.0,
+      "variants": [
+        {
+          "hit_ratio": 0.99,
+          "redis_shards": 2,
+          "redis_cny": 302.4,
+          "saved_cny": 21016.8,
+          "saved_pct": 98.6
+        },
+        {
+          "hit_ratio": 1.0,
+          "redis_shards": 1,
+          "redis_cny": 151.2,
+          "saved_cny": 21168.0,
+          "saved_pct": 99.3
+        }
+      ],
+      "fanout_shards_needed": 20,
+      "fanout_cny": 3024.0
+    }
+  ]
+}

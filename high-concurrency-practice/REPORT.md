@@ -1,6 +1,6 @@
 # 秒杀高并发技术报告（面试用）
 
-日期：2026-11-12（第 17~19 章为 2026-11-14）。扣库存的代码和原始 JSON 在 [`01-redis-lua-atomic-stock`](01-redis-lua-atomic-stock/README.md)，异步落库在 [`02-redis-stream-async-order`](02-redis-stream-async-order/README.md)，成功扣减拆进程在 [`03-redis-stock-shard`](03-redis-stock-shard/README.md)，多实例售罄标记和准入额度在 [`04-multi-instance-admission`](04-multi-instance-admission/README.md)，商品详情的缓存击穿和 singleflight 在 [`05-detail-cache-singleflight`](05-detail-cache-singleflight/README.md)，多 key 同时过期在 [`06-cache-avalanche`](06-cache-avalanche/README.md)，未支付订单到期关单在 [`07-unpaid-order-delay`](07-unpaid-order-delay/README.md)，cgroup 的 CPU 和内存限额在 [`08-cgroup-cpu-limit`](08-cgroup-cpu-limit/README.md)，一个 256MB 堆的 Kafka 进程在 [`09-kafka-winner-queue`](09-kafka-winner-queue/README.md)，固定窗口的跨秒双倍额度和拦截器的非原子计数在 [`10-fixed-window-boundary`](10-fixed-window-boundary/README.md)，一个本机 RabbitMQ 4.4.0 进程在 [`11-rabbitmq-winner-queue`](11-rabbitmq-winner-queue/README.md)，一个本机 RocketMQ 5.5.1 进程在 [`12-rocketmq-flush-delay`](12-rocketmq-flush-delay/README.md)，同机 Redis 主从和 `WAIT` 在 [`13-redis-replica-wait`](13-redis-replica-wait/README.md)，同机 Redis Sentinel 自动切换在 [`14-redis-sentinel-failover`](14-redis-sentinel-failover/README.md)，同机 Redis Cluster 的槽和迁移在 [`15-redis-cluster-slot`](15-redis-cluster-slot/README.md)，同机 3 主 3 副本和 `CLUSTER FAILOVER` 在 [`16-redis-cluster-failover`](16-redis-cluster-failover/README.md)，Java 全链路在 [`17-java-full-chain`](17-java-full-chain/README.md)，缓存穿透和布隆过滤器在 [`18-bloom-penetration`](18-bloom-penetration/README.md)，nginx 边缘层在 [`19-nginx-edge-static`](19-nginx-edge-static/README.md)。
+日期：2026-11-12（第 17~19 章为 2026-11-14，第 20、22 章为 2026-11-15）。扣库存的代码和原始 JSON 在 [`01-redis-lua-atomic-stock`](01-redis-lua-atomic-stock/README.md)，异步落库在 [`02-redis-stream-async-order`](02-redis-stream-async-order/README.md)，成功扣减拆进程在 [`03-redis-stock-shard`](03-redis-stock-shard/README.md)，多实例售罄标记和准入额度在 [`04-multi-instance-admission`](04-multi-instance-admission/README.md)，商品详情的缓存击穿和 singleflight 在 [`05-detail-cache-singleflight`](05-detail-cache-singleflight/README.md)，多 key 同时过期在 [`06-cache-avalanche`](06-cache-avalanche/README.md)，未支付订单到期关单在 [`07-unpaid-order-delay`](07-unpaid-order-delay/README.md)，cgroup 的 CPU 和内存限额在 [`08-cgroup-cpu-limit`](08-cgroup-cpu-limit/README.md)，一个 256MB 堆的 Kafka 进程在 [`09-kafka-winner-queue`](09-kafka-winner-queue/README.md)，固定窗口的跨秒双倍额度和拦截器的非原子计数在 [`10-fixed-window-boundary`](10-fixed-window-boundary/README.md)，一个本机 RabbitMQ 4.4.0 进程在 [`11-rabbitmq-winner-queue`](11-rabbitmq-winner-queue/README.md)，一个本机 RocketMQ 5.5.1 进程在 [`12-rocketmq-flush-delay`](12-rocketmq-flush-delay/README.md)，同机 Redis 主从和 `WAIT` 在 [`13-redis-replica-wait`](13-redis-replica-wait/README.md)，同机 Redis Sentinel 自动切换在 [`14-redis-sentinel-failover`](14-redis-sentinel-failover/README.md)，同机 Redis Cluster 的槽和迁移在 [`15-redis-cluster-slot`](15-redis-cluster-slot/README.md)，同机 3 主 3 副本和 `CLUSTER FAILOVER` 在 [`16-redis-cluster-failover`](16-redis-cluster-failover/README.md)，Java 全链路在 [`17-java-full-chain`](17-java-full-chain/README.md)，缓存穿透和布隆过滤器在 [`18-bloom-penetration`](18-bloom-penetration/README.md)，nginx 边缘层在 [`19-nginx-edge-static`](19-nginx-edge-static/README.md)，分布式锁的五个边界在 [`20-distributed-lock-boundaries`](20-distributed-lock-boundaries/README.md)，多级缓存的一致性在 [`22-local-cache-consistency`](22-local-cache-consistency/README.md)。
 
 RabbitMQ 是 4.4.0，Erlang/OTP 27，副本数 1，管理插件没开。RocketMQ 是 5.5.1，一个 NameServer 加一个 master，没有 slave。dockerd 和 kubelet 没有跑。第 8 章写的是它们会写进内核的 `cpu.max`、`cpu.weight`、`memory.max`。第 9 章跑的是本机一个 Kafka 4.2.2 进程，副本数 1。托管 Kafka 的钱仍用第 2 章的帮助中心目录价。第 10 章仍是这一个 64MB 的 Redis。第 19 章是本机 nginx 1.31.8 进程，不是 Ingress Controller，也不是 CDN。
 
@@ -650,6 +650,28 @@ gzip 把 8,106 字节压到 **1,906**（4.25 倍），RPS 从 38,555 降到 31,5
 
 机器账（4c8g 940 元/月、Redis 151.2 元/月）：10 万 / 100 万 / 1000 万点击，全动态是 **3 / 25 / 243** 台加 **1 / 10 / 100** 个 Redis 分片，月费 **2,971 / 25,012 / 243,540**；静态页是 **1 / 8 / 74** 台，月费 **940 / 7,520 / 69,560**，少 **2,031 / 17,492 / 173,980 元/月**。边缘缓存是 2 / 11 / 101 台，回源仍是 500/秒；`open_file_cache` 把 10 万 / 100 万 / 1000 万从 74 台降到 37 台。带宽：8KB × 1000 万 = **81.1 GB/s = 648 Gbps**，gzip 后 **19.1 GB/s = 152 Gbps**；按 CDN 0.2 元/GB 只算流量，1 小时 **58,363 对 13,723 元**，省 **44,640 元**。gzip 多 75 台、**70,500 元/月**，活动超过 **1.6 小时**才回本，所以压缩的理由是带宽装不下，不是省钱。CDN 请求数费用、TLS、第二台机器、K8s Ingress 都没有测。
 
+## 第 22 章：多级缓存，本地缓存 + 失效广播
+
+前 21 章的读都落在 Redis 上。第 22 章把商品详情搬进每个应用进程的内存，量的是搬过去之后的三个代价：**多久能看到新值、一次更新会让多少实例同时回源、什么东西搬过去会出事。** 代码和原始 JSON 在 [`22-local-cache-consistency`](22-local-cache-consistency/README.md)。
+
+热 key 的读，8 线程：Redis `GET` 是 **71,040 QPS**、p50 **109 µs**、p99 186 µs、每请求 **11,982 ns** CPU，一个 Redis 核 98%；同一个 key 从进程内读是 **4.45 亿次/秒**（8 线程合计）、p50 **17 ns**、每请求 **14 ns**，Redis 命令 0。加上「每次判 TTL」掉到 **1,538 万次/秒**、p50 **507 ns**，因为本机 `System.nanoTime()` 单线程 16 ns、8 线程 **464 ns**（`clock` 用例，2 线程 72 ns、4 线程 159 ns）。所以命中路径上不该每次读时钟：要么后台清理，要么把 TTL 放到分钟级只当兜底。
+
+三种失效方式，3 实例 × 4 读线程 × 2,000 次/秒（合计 24,000 读/秒）、每 100 ms 改一次：只靠 TTL 1,000 ms，脏读 **91.65%**，发布到看见 p50 **69 ms**、p99 140 ms，每次更新回源 1.44 次；每 200 ms 轮询版本号，脏读 **67.83%**，p50 81 ms、p99 171 ms，回源 5.36 次；Redis pub/sub 广播，脏读 **1.55%**，p50 **1 ms**、p99 **8 ms**，回源 8.97 次。脏读的绝对次数等于「失效窗口 × 读速率」，比例本身随 QPS 变。
+
+读路径的竞态用 1,000 次单发试验做成确定事件（读者 `GET` 完睡 1 ms，主线程改库并失效，读者醒来再写回）：无条件 `put` **981 次**留下旧值；`putIfNewer` 比版本仍然 **969 次**，因为失效是 `remove`，把版本记录一起删了，空缓存什么版本都收；只有「失效带水位、比水位旧的写一律拒绝」是 **0 次**，1,000 次全变成空缓存等下次回源。
+
+订阅连接断 4 秒、期间 3 次更新：只有 pub/sub **0 次**恢复（它没有补发）；加 TTL 2,000 ms 是 **1,630 ms** 恢复；加 200 ms 轮询是 **14 ms**。进程重启安全（缓存是空的），连接重建危险（一直卖旧值），所以线上是「广播实时 + 轮询兜底 + TTL 最后一道」。
+
+失效风暴，8 实例 × 8 读线程 × 2,500 次/秒（16 万读/秒），每 200 ms 一次更新：不合并时每次更新 **39.65 次** `GET`，未命中读 p50 **445 µs**、p99 3,677 µs；每进程 singleflight 是 **8.48 次**（跨进程合并不了，8 个实例的下限就是 8）、p50 269 µs、p99 1,942 µs；SWR（旧值先出、后台刷新）是 **8.00 次**、读 **不阻塞**，代价是脏读从 0.35% 升到 0.86%。
+
+库存放进本地缓存：4 个实例各存 100，16 线程/实例扣本地，卖出 **400 件**，Redis 里的库存还写着 **100**，超卖 **300**；同样 6,400 次抢购走 Lua 是卖 **100**、拒 6,300、库存 0。所以本地只放「旧一点没关系」的属性，库存/价格/资格必须回源做原子扣减。
+
+内存和广播：5 万条 1 KB 的值，进程内 **2,239 字节/条**（约 112 MB 堆，值里有中文，`String` 是 UTF-16），Redis **1,305 字节/键**（`used_memory` 67.6 MB）。1 个 publisher 同步 `PUBLISH` 是 **12,671 条/秒**，扇出到 8 个订阅者是 **101,368 条投递/秒**，Redis 一个核。
+
+机器账（4c8g 940 元/月、1 GB Redis 151.2 元/月，Pod 按 5,000 QPS、每秒 1,000 次更新）：10 万 / 100 万 / 1000 万点击，每请求都 `GET` 要 **2 / 15 / 141** 个分片，本地命中 99% 是 1 / 1 / 2 个，命中 100% 是 1 / 1 / 1 个；但广播本身要 1 / 2 / 20 个分片（2,000,000 条投递/秒 ÷ 101,368），所以**净省是 0 / 1,814 / 18,144 元/月**。这笔钱相对 2,000 个 Pod 的 188 万/月只有 1%：本地缓存的价值不在账单上，在读延迟（109 µs → 17 ns）、每请求 CPU（12 µs → 14 ns，同样一个核从 8.3 万次 `GET` 变成 7,100 万次命中）和「读不再被单个热分片卡住」。
+
+边界：8 核 Apple M3，跑实验时 load 5~8，绝对 QPS 偏保守；多实例是同一进程里的多个缓存对象和订阅连接，没有跨机器 RTT；没有 Caffeine、没有 Redis Cluster 下的广播、没有跑 k8s 的真实 Pod（发版冷启动、HPA 新 Pod、`terminationGracePeriodSeconds` 这三条只有推理）。
+
 ## 还不能讲成已经做过的事
 
 - 没测 MySQL。跨机器 RTT 没测。网络分区没测。第 13 章的 2 毫秒和 20 毫秒是本机代理里的 sleep。第 14 章的哨兵和第 15 章的三个主库也在这台机器上
@@ -679,5 +701,7 @@ gzip 把 8,106 字节压到 **1,906**（4.25 倍），RPS 从 38,555 降到 31,5
 - 第 18 章跑在 8 核 macOS 上，压测时负载 15 左右，绝对 RPS 偏保守，只引用比例。10 位/元素的 0.74% 是「误判率 × 90% 扫号占比」，扫号占比变了这个数就变。0.94% 的落库是热稳态，冷启动是 10.75%。96 个共享布隆分片和 1,022 个 Pod 都是除法，没跑。pipeline 的 42 万/秒是网关批处理形态，不拿来当接口容量。没有 Cuckoo Filter、Ribbon Filter，没有 Cluster 下的位图分片，没有第二台机器
 
 - 第 19 章跑在 8 核 macOS 上，压测客户端、nginx、Java 上游、Redis 在同一台机器；客户端自己占 300%~450% CPU，静态页的 3.8~4.5 万 RPS 是客户端上限，不是 nginx 上限。23:16 复跑时 load 17~31，静态页掉到 1.0 万，绝对值只在同一轮里比；`bench-pilot` 和 `bench-scale` 没有记录 load。没有第二台机器、没有 CDN、没有 TLS/HTTP2、没有 Ingress Controller、没有 kubelet。20 ms 回源是 `Thread.sleep` 注入的，不是真实渲染。过期测试等 6 秒，因为 `proxy_cache_valid 2s` 是秒级粒度。1000 万 QPS 的 648 Gbps、243 台、173,980 元都是除法，没有跑。CDN 只算流量 0.2 元/GB，不含 HTTPS 请求数费用；`open_file_cache` 的 2 倍 CPU 只在 macOS 上测到，Linux 要重测。`sendfile off` 在这台机器上没有稳定收益，不能讲成 Linux 上也一样
+
+- 第 22 章跑在 8 核 Apple M3 上，load 5~8，Redis 单分片 71,040 QPS 是 Jedis 8 线程的数字（同机 `redis-benchmark -c 16` 是 9.7~11 万），绝对值偏保守，只用同一轮里的比例。「多实例」是同一进程里的多个缓存对象 + 多条订阅连接，广播延迟里没有跨机器 RTT。`System.nanoTime()` 在 macOS 上 8 线程要 464 ns，Linux 的 vDSO 会便宜一个数量级，所以「判 TTL 507 ns」这一条不要搬到线上讲。`hotread` 的 4.45 亿次/秒是 8 线程紧循环，不是接口 QPS，容量只引用 `proc_cpu_ns_per_op`。`storm` 的脏读三轮是 0.477%、0.361%、8.273%，只引用 0.4%~0.9% 这个区间，不要用单轮。`mem` 的值里有中文，`String` 是 UTF-16，2,239 字节/条偏高。没有 Caffeine 的 W-TinyLFU 淘汰、没有 Redis Cluster 下的广播分片、没有 k8s 的 Pod 冷启动和 HPA，也没有真正的第二台机器。
 
 下一章仍然先用一小部分资源跑通再写扩大之后的机器和费用。真的第二台机器、DLedger 还没跑。这台机器没有 dockerd，也没有 kubelet。第 16 章是同机 3 主 3 副本：热 key 的 INCR 是 210,942/秒，副本 CPU 是 17.5%。不要把第 16 章的副本说成第 15 章的第二个主库，也不要把第 14 章的哨兵说成 Cluster。第 11 章的 70,030 元/月、第 12 章的 156,040 元/月、第 13 章的 19,958.4 元/月、第 14 章的 21,150 元/月、第 15 章的 8,013.6 元/月和第 16 章的 7,257.6 元/月不是同一笔钱。
